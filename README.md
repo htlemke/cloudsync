@@ -181,7 +181,9 @@ has *Sync now*, *Open Cloud Sync*, *Refresh search index* and *Open logs*.
 
 Files you sync are found by GNOME's normal desktop search: `cloudsync sync`
 adds each synced remote's folder to its search locations. The cloud search
-shows only what isn't here.
+shows only what isn't here, except for synced files outside your home folder
+(e.g. root `/mnt/storage/cloud`): the overview's file search (Nautilus) only
+looks in home, so the cloud search shows those too and opens them locally.
 
 Search results show where they are from (the remote's label). Ranking: exact
 name, then the search word at the start of the name or of a word in it

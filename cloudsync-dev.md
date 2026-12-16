@@ -280,6 +280,13 @@ searched but not synced. The extension hides results that exist locally
     `fts:match`, identical for "logo"). So `Bernina_logo.png` and path
     searches ("achterwehr urkunde") show synced files too, opened locally.
 
+16. Synced files outside home were found nowhere: the extension hid them as
+    "Tracker finds them", but Nautilus's overview search provider only searches
+    the home folder (Tracker had them indexed; `GetInitialResultSet` returned
+    nothing for `/mnt/storage/cloud/...`, but found `~/Downloads/...`).
+    The extension now hides synced items only when their local path is inside
+    `$HOME` (`inHome`).
+
 ## 6. Ideas and backlog
 
 - Per-remote notification and history filters (e.g. hide a session-file pair).

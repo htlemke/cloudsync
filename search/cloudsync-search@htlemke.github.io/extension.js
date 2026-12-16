@@ -51,6 +51,14 @@ function trackerFinds(e, terms) {
     return terms.every(t => words.some(w => w.startsWith(fold(t))));
 }
 
+// Nautilus's overview search only looks inside the home folder: synced files
+// under another root (e.g. /mnt/storage/cloud) are indexed by Tracker but
+// never shown by it, so this search must show them.
+function inHome(path) {
+    const home = GLib.get_home_dir().replace(/\/+$/, '');
+    return GLib.canonicalize_filename(path, null).startsWith(home + '/');
+}
+
 function cloudsyncPath() {
     return GLib.find_program_in_path('cloudsync') ??
         GLib.build_filenamev([GLib.get_home_dir(), '.local', 'bin', 'cloudsync']);
@@ -218,7 +226,8 @@ class CloudSearchProvider {
             if (ids.length >= MAX_RESULTS)
                 break;
             const e = this._index.entries[i];
-            if (!this._isLocal(e) || !trackerFinds(e, terms))
+            if (!this._isLocal(e) || !inHome(this._localPath(e)) ||
+                !trackerFinds(e, terms))
                 ids.push(String(i));
         }
         return ids;
